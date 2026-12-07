@@ -83,6 +83,11 @@ dotagents/
   scripts/
     writeback-ledger.sh    # 配布先の書き戻し候補を取り込み済みか見分ける台帳の台本（「配布先から書き戻す」参照）
     git-hooks/pre-push     # 許可していないメールアドレスでの push を止めるフック（「8. push するメールアドレスを縛る場合」参照）
+    check-ja.mjs           # 締めの報告の下書きに、日本語の文になっていない行が無いかを数える（rules/common/communication.md 参照）
+    count-reply-channels.mjs # 会話の記録から、利用者に届かなかった文と英語の本文を数える（同上）
+    remove-listed.ps1      # 承認した一覧に載ったファイルだけを、指紋を確かめて消す（rules/common/command-execution.md 参照）
+  output-styles/
+    ja-user-facing.md      # 利用者に見せる文を日本語にし、見せる中身をターンの最後の本文に置く出力スタイル（~/.claude/output-styles/ へ写す）
   writeback-imported/      # その台帳（取り込んだ候補 1 件ごとに 1 ファイル。最初に取り込んだときにできる）
   .gitignore               # 機密・実行時データの混入を防ぐ除外パターン
   .gitattributes           # 台本とフック（scripts/*.sh・scripts/git-hooks/*）をどの端末でも LF で取り出す設定
